@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍓 せーやくんのお部屋 🍓</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(180deg, #fff0f2 0%, #ffe0e5 100%);
+    --red-main: #e62e3d;
+    --red-dark: #b81d2a;
+    --red-light: #ffccd2;
+    --red-soft: #fff5f6;
+    --text-main: #4a2528;
+    --text-sub: #8c5a5e;
+    --shadow: 0 6px 16px rgba(230, 46, 61, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", sans-serif; }
+  body { background: #f5e6e8; display: flex; justify-content: center; min-height: 100vh; color: var(--text-main); }
+  .app-container { width: 100%; max-width: 430px; background: var(--bg-grad); min-height: 100vh; padding: 16px 16px 40px; position: relative; overflow-x: hidden; }
+  .header { text-align: center; font-size: 19px; font-weight: 800; color: var(--red-dark); margin-bottom: 12px; letter-spacing: 0.05em; }
+  .room-card { background: linear-gradient(180deg, #ffd6dc 0%, #fff 100%); border-radius: 24px; padding: 14px; box-shadow: var(--shadow); border: 2px solid #fff; position: relative; margin-bottom: 14px; }
+  .room-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(255,255,255,0.9); color: var(--red-main); font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .sound-btn { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.85); border: none; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: bold; color: var(--text-sub); cursor: pointer; }
+  .speech-bubble { background: #fff; border-radius: 18px; padding: 12px 14px; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; box-shadow: 0 4px 12px rgba(230, 46, 61, 0.1); position: relative; margin-top: 22px; margin-bottom: 12px; min-height: 64px; display: flex; align-items: center; justify-content: center; }
+  .speech-bubble::after { content: ""; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-width: 8px 8px 0; border-style: solid; border-color: #fff transparent transparent; }
+  .avatar-area { height: 180px; background: radial-gradient(circle, #fff 30%, #ffe6ea 100%); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border: 1px dashed var(--red-light); cursor: pointer; }
+  .avatar-emoji { font-size: 64px; transition: transform 0.2s; }
+  .avatar-area:active .avatar-emoji { transform: scale(1.1); }
+  .avatar-note { font-size: 11px; color: var(--text-sub); margin-top: 6px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+  .btn-pill { border: none; border-radius: 28px; padding: 12px 14px; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(180deg, #ff5967 0%, var(--red-main) 100%); box-shadow: 0 4px 0 var(--red-dark), var(--shadow); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-pill:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dark); }
+  .btn-pill.white { background: #fff; color: var(--text-main); border: 2px solid var(--red-light); box-shadow: 0 4px 0 #f2c2c7, var(--shadow); }
+  .outfit-status { text-align: right; font-size: 11px; font-weight: bold; color: var(--text-sub); margin-bottom: 12px; }
+  .chat-box { display: flex; background: #fff; border-radius: 28px; padding: 6px 8px 6px 16px; box-shadow: var(--shadow); border: 2px solid var(--red-light); margin-bottom: 12px; }
+  .chat-box input { flex: 1; border: none; outline: none; font-size: 14px; color: var(--text-main); background: transparent; }
+  .chat-send { background: var(--red-main); color: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; font-weight: bold; cursor: pointer; }
+  .btn-schedule { width: 100%; border: none; border-radius: 28px; padding: 14px; font-size: 16px; font-weight: 800; color: #fff; background: linear-gradient(90deg, #d92332 0%, #ff4d5a 50%, #d92332 100%); box-shadow: 0 4px 0 var(--red-dark), var(--shadow); cursor: pointer; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-schedule:active { transform: translateY(2px); }
+  .mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .mini-btn { background: #fff; border: 2px solid #ffe0e4; border-radius: 16px; padding: 10px 4px; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.05); cursor: pointer; }
+  .mini-btn:active { background: var(--red-soft); }
+  .mini-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+  .mini-label { font-size: 11px; font-weight: 800; color: var(--text-main); }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(74, 37, 40, 0.5); z-index: 100; justify-content: center; align-items: flex-end; }
+  .modal.active { display: flex; }
+  .modal-sheet { width: 100%; max-width: 430px; background: #fff8f9; border-radius: 28px 28px 0 0; padding: 20px 16px 32px; max-height: 88vh; overflow-y: auto; animation: slideUp 0.25s ease; }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .modal-title { font-size: 18px; font-weight: 800; color: var(--red-dark); }
+  .close-btn { background: #fff; border: 1px solid var(--red-light); border-radius: 50%; width: 32px; height: 32px; font-weight: bold; color: var(--text-main); cursor: pointer; }
+  .work-item { background: #fff; border: 2px solid #ffe3e6; border-radius: 18px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); box-shadow: 0 3px 10px rgba(230, 46, 61, 0.06); }
+  .work-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--red-soft); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .work-info h4 { font-size: 15px; font-weight: 800; color: var(--red-dark); margin-bottom: 2px; }
+  .work-info p { font-size: 12px; color: var(--text-sub); }
+  .sched-card { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 8px; border-left: 5px solid var(--red-main); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .tag { display: inline-block; background: var(--red-main); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .del-btn { background: none; border: none; color: #bbb; font-size: 16px; cursor: pointer; padding: 4px; }
+  .add-form { background: #fff; padding: 12px; border-radius: 16px; margin-top: 14px; border: 1px solid var(--red-light); }
+  .add-form input, .add-form select { width: 100%; padding: 8px 10px; margin-bottom: 8px; border-radius: 10px; border: 1px solid #ddd; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">🍓 せーやくんのお部屋 🍓</div>
+
+  <div class="room-card">
+    <button class="sound-btn" onclick="toggleSound(this)">おと OFF</button>
+    <div class="speech-bubble" id="speechText">おかえり、のあ！待ってたで。今日もおつかれさん！</div>
+    <div class="avatar-area" onclick="randomTalk()">
+      <div class="avatar-emoji" id="avatarIcon">🎸❤️</div>
+      <div class="avatar-note">リビング（タップでしゃべるよ）</div>
+    </div>
+    <div class="room-badge">リビング</div>
+  </div>
+
+  <div class="grid-2">
+    <button class="btn-pill" onclick="changeOutfit()">👕 おきがえ</button>
+    <button class="btn-pill white" onclick="openModal('workModal')">💼 おしごと</button>
+  </div>
+  <div class="outfit-status" id="outfitText">今のお洋服：いつもの私服</div>
+
+  <div class="chat-box">
+    <input type="text" id="chatInput" placeholder="せーやくんに話しかけてみて…">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+
+  <button class="btn-schedule" onclick="openModal('schedModal')">📅 きょうのスケジュール ＞</button>
+
+  <div class="mini-grid">
+    <div class="mini-btn" onclick="miniAction('snack')">
+      <span class="mini-icon">🍓</span>
+      <span class="mini-label">おやつ</span>
+    </div>
+    <div class="mini-btn" onclick="miniAction('tv')">
+      <span class="mini-icon">📺</span>
+      <span class="mini-label">テレビつける</span>
+    </div>
+    <div class="mini-btn" onclick="miniAction('movie')">
+      <span class="mini-icon">🎬</span>
+      <span class="mini-label">動画見る</span>
+    </div>
+    <div class="mini-btn" onclick="miniAction('camera')">
+      <span class="mini-icon">📸</span>
+      <span class="mini-label">カメラ</span>
+    </div>
+  </div>
+</div>
+
+<!-- おしごとモーダル -->
+<div class="modal" id="workModal" onclick="closeBg(event, 'workModal')">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">🍓 どのおしごとに行く？</div>
+      <button class="close-btn" onclick="closeModal('workModal')">✕</button>
+    </div>
+    <a class="work-item" href="https://youtube.com" target="_blank">
+      <div class="work-icon">🎤</div>
+      <div class="work-info">
+        <h4>うた・YouTubeのおしごと</h4>
+        <p>Aぇ! group公式YouTubeで歌もバラエティも見てな！</p>
+      </div>
+    </a>
+    <a class="work-item" href="https://radiko.jp" target="_blank">
+      <div class="work-icon">📻</div>
+      <div class="work-info">
+        <h4>ラジオのおしごと</h4>
+        <p>radikoでラジオ聴いてや！メールも待ってるで〜</p>
+      </div>
+    </a>
+    <a class="work-item" href="https://tver.jp" target="_blank">
+      <div class="work-icon">📺</div>
+      <div class="work-info">
+        <h4>テレビのおしごと</h4>
+        <p>TVerで見逃し配信チェックしてな、のあ！</p>
+      </div>
+    </a>
+    <a class="work-item" href="https://familyclub.jp" target="_blank">
+      <div class="work-icon">📝</div>
+      <div class="work-info">
+        <h4>ブログのおしごと</h4>
+        <p>FAMILY CLUB webの更新見に行く？</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- スケジュールモーダル -->
+<div class="modal" id="schedModal" onclick="closeBg(event, 'schedModal')">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">📅 せーやくんのスケジュール</div>
+      <button class="close-btn" onclick="closeModal('schedModal')">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--text-sub); margin-bottom:10px;">
+      のあ、俺の出演予定ちゃんとチェックしときや！
+    </p>
+    <div id="schedList"></div>
+
+    <div class="add-form">
+      <div style="font-size:13px; font-weight:800; color:var(--red-dark); margin-bottom:6px;">
+        ＋ 新しい予定を追加する
+      </div>
+      <input type="text" id="inDate" placeholder="日時（例：12/20(日) 19:00〜）">
+      <select id="inType">
+        <option value="テレビ">📺 テレビ</option>
+        <option value="ラジオ">📻 ラジオ</option>
+        <option value="YouTube">▶️ YouTube</option>
+        <option value="雑誌">📖 雑誌</option>
+      </select>
+      <input type="text" id="inTitle" placeholder="番組名・タイトル">
+      <button class="btn-pill" style="width:100%; font-size:13px; padding:10px;" onclick="addSchedule()">
+        予定を保存する
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const outfits = [
+  { name: "いつもの私服", icon: "🎸❤️", line: "やっぱこの服が一番落ち着くわ〜。" },
+  { name: "ライブ衣装（赤）", icon: "✨🎤", line: "どう？バッチリ決まってるやろ！のあもペンラ振ってな！" },
+  { name: "ラジオ収録スタイル", icon: "🎧📻", line: "今からラジオやで！のあからのメール読めるかな〜？" },
+  { name: "もこもこ部屋着", icon: "🧸🍓", line: "家おるときはこれくらいラフでええよな。ゆっくりしよ。" }
+];
+let outfitIdx = 0;
+
+const talks = [
+  "のあ、今日なんかええことあった？話聞くで！",
+  "あんま無理しすぎたらあかんで。俺がついてるからな。",
+  "のあに会えるの楽しみにしてるわ〜！",
+  "ちゃんとご飯食べたか？俺は甘いもん食べたい気分やな〜。",
+  "いつも応援してくれてほんまありがとうな、のあ！"
+];
+
+// スケジュール初期データ（あっちこっちAぇ! に修正済み！）
+let schedules = JSON.parse(localStorage.getItem('seiya_sched_v2')) || [
+  { date: "毎週土曜 深夜", type: "テレビ", title: "あっちこっちAぇ!（ABCテレビ）" },
+  { date: "毎週水曜 25:00〜", type: "ラジオ", title: "Aぇ! groupのMBSヤングタウン" },
+  { date: "毎週火曜 20:00〜", type: "YouTube", title: "Aぇ! group 公式YouTube更新" }
+];
+
+function setSpeech(text) {
+  document.getElementById('speechText').innerText = text;
+}
+
+function randomTalk() {
+  const t = talks[Math.floor(Math.random() * talks.length)];
+  setSpeech(t);
+}
+
+function changeOutfit() {
+  outfitIdx = (outfitIdx + 1) % outfits.length;
+  const o = outfits[outfitIdx];
+  document.getElementById('outfitText').innerText = "今のお洋服：" + o.name;
+  document.getElementById('avatarIcon').innerText = o.icon;
+  setSpeech(o.line);
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = "";
+  let reply = "うんうん、わかるで！のあはほんま可愛いな〜。";
+  if (msg.includes("好き") || msg.includes("すき")) {
+    reply = "急にどしたん？…俺も、のあのことめっちゃ好きやで。";
+  } else if (msg.includes("つかれ") || msg.includes("疲れ") || msg.includes("しんど")) {
+    reply = "よー頑張ったな、のあ。今日はもうなんも考えんとゆっくり休み！";
+  } else if (msg.includes("おはよ")) {
+    reply = "おはよう、のあ！今日も一日一緒に頑張ろな！";
+  } else if (msg.includes("おやすみ")) {
+    reply = "おやすみ、のあ。夢でも会えたらええな！";
+  }
+  setSpeech(reply);
+}
+
+function miniAction(type) {
+  if (type === 'snack') {
+    setSpeech("おっ、いちごやん！のあと半分こしよか🍓");
+  } else if (type === 'tv') {
+    setSpeech("テレビつけたで！あっちこっちAぇ! もチェックしよ〜！");
+    openModal('schedModal');
+  } else if (type === 'movie') {
+    setSpeech("YouTube見るん？最新の動画めっちゃおもろいで！");
+    openModal('workModal');
+  } else if (type === 'camera') {
+    setSpeech("え、今撮るん！？ちょ、かっこよく撮ってや〜📸");
+  }
+}
+
+function openModal(id) {
+  if (id === 'schedModal') renderSchedules();
+  document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function closeBg(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+function renderSchedules() {
+  const list = document.getElementById('schedList');
+  list.innerHTML = "";
+  schedules.forEach((s, idx) => {
+    list.innerHTML += '<div class="sched-card"><div><div style="font-size:11px; color:var(--text-sub); margin-bottom:3px;"><span class="tag">' + s.type + '</span>' + s.date + '</div><div style="font-size:14px; font-weight:800;">' + s.title + '</div></div><button class="del-btn" onclick="deleteSchedule(' + idx + ')">🗑</button></div>';
+  });
+}
+
+function addSchedule() {
+  const date = document.getElementById('inDate').value.trim();
+  const type = document.getElementById('inType').value;
+  const title = document.getElementById('inTitle').value.trim();
+  if (!date || !title) {
+    alert("日時と番組名を入れてな！");
+    return;
+  }
+  schedules.unshift({ date, type, title });
+  localStorage.setItem('seiya_sched_v2', JSON.stringify(schedules));
+  document.getElementById('inDate').value = "";
+  document.getElementById('inTitle').value = "";
+  renderSchedules();
+  setSpeech("新しい予定追加したで！忘れんように録画しときや〜！");
+}
+
+function deleteSchedule(idx) {
+  schedules.splice(idx, 1);
+  localStorage.setItem('seiya_sched_v2', JSON.stringify(schedules));
+  renderSchedules();
+}
+
+let soundOn = false;
+function toggleSound(btn) {
+  soundOn = !soundOn;
+  btn.innerText = soundOn ? "おと ON" : "おと OFF";
+}
+</script>
+</body>
+</html>
