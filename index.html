@@ -116,7 +116,7 @@
       <div class="modal-title">🍓 どのおしごとに行く？</div>
       <button class="close-btn" onclick="closeModal('workModal')">✕</button>
     </div>
-    <a class="work-item" href="https://youtube.com" target="_blank">
+    <a class="work-item" href="https://youtube.com/@aegroup_official?si=MS_ii_CkFwFMU20i" target="_blank">
       <div class="work-icon">🎤</div>
       <div class="work-info">
         <h4>うた・YouTubeのおしごと</h4>
@@ -130,14 +130,14 @@
         <p>radikoでラジオ聴いてや！メールも待ってるで〜</p>
       </div>
     </a>
-    <a class="work-item" href="https://tver.jp" target="_blank">
+    <a class="work-item" href="https://tver.jp/talents/t04c1ff?utm_medium=sharehttps://tver.jp/talents/t04c1ff?utm_medium=share" target="_blank">
       <div class="work-icon">📺</div>
       <div class="work-info">
         <h4>テレビのおしごと</h4>
         <p>TVerで見逃し配信チェックしてな、のあ！</p>
       </div>
     </a>
-    <a class="work-item" href="https://familyclub.jp" target="_blank">
+    <a class="work-item" href="https://www.familyclub.jp/" target="_blank">
       <div class="work-icon">📝</div>
       <div class="work-info">
         <h4>ブログのおしごと</h4>
@@ -181,8 +181,8 @@
 <script>
 const outfits = [
   { name: "いつもの私服", icon: "🎸❤️", line: "やっぱこの服が一番落ち着くわ〜。" },
-  { name: "ライブ衣装（赤）", icon: "✨🎤", line: "どう？バッチリ決まってるやろ！のあもペンラ振ってな！" },
-  { name: "ラジオ収録スタイル", icon: "🎧📻", line: "今からラジオやで！のあからのメール読めるかな〜？" },
+  { name: "ライブ衣装（赤）", icon: "✨🎤", line: "どう？バッチリ決まってるやろ！のあもペンラ振っといてな！" },
+  { name: "ラジオ収録スタイル", icon: "🎧📻", line: "今からラジオやで！のあからのメール読めるんかな〜？" },
   { name: "もこもこ部屋着", icon: "🧸🍓", line: "家おるときはこれくらいラフでええよな。ゆっくりしよ。" }
 ];
 let outfitIdx = 0;
@@ -197,9 +197,9 @@ const talks = [
 
 // スケジュール初期データ（あっちこっちAぇ! に修正済み！）
 let schedules = JSON.parse(localStorage.getItem('seiya_sched_v2')) || [
-  { date: "毎週土曜 深夜", type: "テレビ", title: "あっちこっちAぇ!（ABCテレビ）" },
-  { date: "毎週水曜 25:00〜", type: "ラジオ", title: "Aぇ! groupのMBSヤングタウン" },
-  { date: "毎週火曜 20:00〜", type: "YouTube", title: "Aぇ! group 公式YouTube更新" }
+  { date: "毎週土曜 0:30〜", type: "テレビ", title: "あっちこっちAぇ!（ABCテレビ）" },
+  { date: "毎週水曜 22:00〜", type: "ラジオ", title: "Aぇ! groupのMBSヤングタウン" },
+  { date: "毎週火曜 21:00〜", type: "YouTube", title: "Aぇ! group 公式YouTube更新" }
 ];
 
 function setSpeech(text) {
